@@ -1,0 +1,88 @@
+#NOMBRE: BRIGITH VANESSA QUENGUAN CALDERON
+# GRUPO: 213022-582
+# PROGRAMA:ING SISTEMAS
+#CENTRO:ZONA CENTRO SUR
+#  Fase 5 - Evaluación Final POA: Fundamentos de Programación (213022)
+# Problema 1: Evaluación del nivel de compromiso de sesiones de clientes
+
+# Matriz inicial de sesiones: [ID del Cliente, Duración de la sesión (segundos), Número de clics]
+sesiones_clientes = [
+    ["CLI-01", 240, 12],  # Alto: duración > 180 s y clics > 8
+    ["CLI-02", 45, 6],    # Bajo: duración < 60 s
+    ["CLI-03", 120, 2],   # Bajo: clics < 3
+    ["CLI-04", 150, 5],   # Medio: cumple condiciones intermedias
+    ["CLI-05", 210, 10],  # Alto: duración > 180 s y clics > 8
+    ["CLI-06", 90, 4]     # Medio: cumple condiciones intermedias
+]
+
+
+def clasificar_compromiso(duracion_seg, num_clics):
+    """
+    Calcula la clasificación de compromiso de una sesión según:
+    - "Alto": duración > 180 segundos Y número de clics > 8
+    - "Bajo": duración < 60 segundos O número de clics < 3
+    - "Medio": cualquier otro caso
+    """
+    if duracion_seg > 180 and num_clics > 8:
+        return "Alto"
+    elif duracion_seg < 60 or num_clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+def pedir_entero_positivo(mensaje):
+    """Solicita un número entero mayor o igual a cero y evita errores por texto."""
+    while True:
+        valor = input(mensaje).strip()
+        try:
+            numero = int(valor)
+            if numero >= 0:
+                return numero
+            print("Por favor, ingresa un número igual o mayor a 0.")
+        except ValueError:
+            print("Entrada inválida. Escribe solo un número entero.")
+
+
+def agregar_sesiones_por_consola(matriz_sesiones):
+    """Permite agregar nuevas sesiones al ejecutar el programa."""
+    print("\n--- Registro de nuevas sesiones ---")
+    respuesta = input("¿Deseas ingresar nuevas sesiones? (s/n): ").strip().lower()
+
+    while respuesta == "s":
+        id_cliente = input("ID del cliente (ej. CLI-07): ").strip().upper()
+        if not id_cliente:
+            print("El ID del cliente no puede estar vacío.")
+            continue
+
+        duracion = pedir_entero_positivo("Duración de la sesión en segundos: ")
+        clics = pedir_entero_positivo("Número de clics: ")
+
+        matriz_sesiones.append([id_cliente, duracion, clics])
+        print(f"Sesión de {id_cliente} agregada correctamente.\n")
+
+        respuesta = input("¿Deseas agregar otra sesión? (s/n): ").strip().lower()
+
+
+def generar_informe_compromiso(matriz_sesiones):
+    """Recorre la matriz de sesiones y muestra el informe por cliente."""
+    print("\n" + "=" * 55)
+    print("INFORME DE NIVEL DE COMPROMISO POR SESIÓN")
+    print("=" * 55)
+    print(f"{'ID del Cliente':<18} {'Clasificación de compromiso':<25}")
+    print("-" * 55)
+
+    for sesion in matriz_sesiones:
+        id_cliente = sesion[0]
+        duracion = sesion[1]
+        clics = sesion[2]
+
+        clasificacion = clasificar_compromiso(duracion, clics)
+        print(f"{id_cliente:<18} {clasificacion:<25}")
+
+    print("=" * 55)
+
+
+if __name__ == "__main__":
+    agregar_sesiones_por_consola(sesiones_clientes)
+    generar_informe_compromiso(sesiones_clientes)
